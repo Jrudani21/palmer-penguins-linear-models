@@ -106,7 +106,7 @@ source("R/penguins_analysis.R")
 
 ### Python
 ```bash
-pip install pandas numpy matplotlib seaborn statsmodels scipy
+pip install -r requirements.txt
 python Python/penguins_analysis.py
 ```
 
