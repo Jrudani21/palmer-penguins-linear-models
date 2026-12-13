@@ -69,6 +69,13 @@ The same analysis is implemented in **both R and Python** to demonstrate cross-l
 
 ---
 
+## Reproducibility
+
+- Python packages are pinned in `requirements.txt` (tested on Python 3.12): `pip install -r requirements.txt`.
+- Both scripts use a fixed seed (42) and create `figures/` themselves.
+- Running `penguin_analysis.R` writes `R_session_info.txt` with the R and package versions used. Commit it after a run to record them.
+- CI (`.github/workflows/ci.yml`) lints the Python and runs the Python script end to end on every push and PR.
+
 ## Key Results
 
 ### 1. Linear Regression

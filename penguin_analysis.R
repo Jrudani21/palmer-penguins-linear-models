@@ -14,6 +14,8 @@ library(broom)
 library(car)
 library(emmeans)
 library(GGally)
+set.seed(42)  # reproducibility: fixed seed for anything stochastic
+dir.create("figures", showWarnings = FALSE)
 
 data(penguins)
 
@@ -165,3 +167,6 @@ cat(sprintf("%-30s Interaction p=%.3f\n",
 cat(sprintf("%-30s Adj-R² = %.3f\n",
             "ANCOVA (mass~species+flip)",
             summary(ancova_model)$adj.r.squared))
+
+# Record the exact R and package versions used for this run.
+writeLines(capture.output(sessionInfo()), "R_session_info.txt")
