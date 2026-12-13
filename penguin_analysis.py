@@ -21,6 +21,13 @@ from scipy import stats
 import warnings
 warnings.filterwarnings("ignore")
 
+# Reproducibility: fixed seed for anything stochastic, and an output folder
+# that exists before the first savefig().
+SEED = 42
+np.random.seed(SEED)
+from pathlib import Path
+Path("figures").mkdir(exist_ok=True)
+
 # Load dataset (seaborn ships it built-in)
 penguins = sns.load_dataset("penguins").dropna()
 print(f"Dataset shape: {penguins.shape}")
